@@ -304,3 +304,35 @@
     font-size: 25px;
   }
 }
+/* Fix login input rendering in production */
+
+.login-page .login-card form {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100%;
+}
+
+.login-page .login-card label {
+  display: block !important;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.login-page .login-card input[type="email"],
+.login-page .login-card input[type="password"] {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  padding: 12px 15px !important;
+  margin: 0 0 12px !important;
+  box-sizing: border-box !important;
+  background: #111110 !important;
+  color: #f3f0e9 !important;
+  border: 1px solid #363631 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  line-height: normal !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
