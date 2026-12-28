@@ -1,0 +1,436 @@
+
+/* =========================================
+   EVERYEARINCOLOR - DASHBOARD
+========================================= */
+
+.dashboard {
+  min-height: 100vh;
+  padding: 30px 9%;
+  background: #11110f;
+  color: #f5f3eb;
+  overflow: hidden;
+}
+
+/* NAVIGATION */
+
+.dashboard-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #34342e;
+}
+
+.dashboard-nav h2 {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin: 0;
+}
+
+.dashboard-nav h2 span {
+  color: #b9f56b;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-year,
+.logout-button {
+  border-radius: 30px;
+  padding: 11px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.add-year {
+  background: #b9f56b;
+  color: #171713;
+  border: 1px solid #b9f56b;
+}
+
+.add-year:hover {
+  background: #d0ff91;
+  transform: translateY(-2px);
+}
+
+.add-year:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.logout-button {
+  background: transparent;
+  border: 1px solid #45453e;
+  color: #f5f3eb;
+}
+
+.logout-button:hover {
+  border-color: #b9f56b;
+  color: #b9f56b;
+}
+
+/* INTRODUCTION */
+
+.timeline-heading {
+  padding: 85px 0 65px;
+}
+
+.eyebrow {
+  color: #b9f56b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 25px;
+}
+
+.timeline-heading h1 {
+  font-size: clamp(55px, 8vw, 105px);
+  line-height: 0.98;
+  letter-spacing: -6px;
+  margin: 0;
+  font-weight: 800;
+}
+
+.timeline-heading h1 span {
+  color: #b9f56b;
+}
+
+.timeline-heading > p:last-child {
+  color: #aaa99f;
+  font-size: 15px;
+  margin-top: 25px;
+  line-height: 1.7;
+}
+
+/* ERROR */
+
+.dashboard-error {
+  color: #ff8585;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+/* YEAR FORM */
+
+.year-form-container {
+  max-width: 550px;
+  padding: 30px;
+  margin: 0 0 55px;
+  background: #1b1b18;
+  border: 1px solid #34342e;
+  border-radius: 20px;
+}
+
+.year-form-container h2 {
+  font-size: 23px;
+  margin: 0 0 25px;
+  letter-spacing: -0.7px;
+}
+
+.year-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.year-form label {
+  color: #d6d4ca;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.year-form > input {
+  background: #11110f;
+  border: 1px solid #45453e;
+  border-radius: 10px;
+  padding: 13px;
+  color: white;
+  outline: none;
+}
+
+.year-form > input:focus {
+  border-color: #b9f56b;
+}
+
+.colour-picker {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #b9f56b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.colour-picker input {
+  width: 55px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.cancel-button {
+  background: transparent;
+  border: 1px solid #45453e;
+  color: white;
+  padding: 11px 20px;
+  border-radius: 25px;
+}
+
+.cancel-button:hover {
+  border-color: white;
+}
+
+/* TIMELINE */
+
+.timeline {
+  position: relative;
+  max-width: 850px;
+  padding: 10px 0 60px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 25px;
+  min-height: 190px;
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 30px;
+  box-shadow: 0 0 18px currentColor;
+}
+
+.timeline-line {
+  width: 1px;
+  flex: 1;
+  min-height: 120px;
+  background: #45453e;
+}
+
+/* YEAR CARDS */
+
+.year-card {
+  position: relative;
+  min-height: 160px;
+  padding: 27px 32px;
+  border-radius: 20px;
+  color: #171713;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.year-card::after {
+  content: '';
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  right: -70px;
+  top: -100px;
+  pointer-events: none;
+}
+
+.year-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.year-card > span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.year-card h2 {
+  font-size: clamp(45px, 6vw, 70px);
+  letter-spacing: -4px;
+  line-height: 1;
+  margin: 12px 0 8px;
+}
+
+.year-card > p {
+  font-size: 13px;
+  margin: 0;
+  opacity: 0.75;
+}
+
+.year-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.explore-button {
+  background: #171713;
+  color: #f5f3eb;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 19px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.explore-button:hover {
+  background: #34342e;
+  transform: translateY(-2px);
+}
+
+.card-edit,
+.card-delete {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  background: transparent;
+  color: #171713;
+  font-size: 18px;
+  transition: 0.2s ease;
+}
+
+.card-edit:hover,
+.card-delete:hover {
+  background: rgba(0, 0, 0, 0.12);
+}
+
+/* EMPTY TIMELINE */
+
+.empty-timeline {
+  padding: 55px 30px;
+  border: 1px dashed #45453e;
+  border-radius: 20px;
+  text-align: center;
+  background: #1b1b18;
+}
+
+.empty-timeline h2 {
+  font-size: 25px;
+  letter-spacing: -1px;
+}
+
+.empty-timeline p {
+  color: #aaa99f;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 20px 5%;
+  }
+
+  .dashboard-nav {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .dashboard-nav h2 {
+    font-size: 17px;
+    margin-top: 9px;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .add-year,
+  .logout-button {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .timeline-heading {
+    padding: 65px 0 45px;
+  }
+
+  .timeline-heading h1 {
+    letter-spacing: -4px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    min-height: 180px;
+  }
+
+  .year-card {
+    padding: 23px;
+  }
+
+  .year-card h2 {
+    font-size: 48px;
+  }
+
+  .year-form-container {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dashboard-nav {
+    flex-direction: column;
+  }
+
+  .timeline-heading h1 {
+    font-size: 53px;
+  }
+}
+/* Trends navigation button */
+.trends-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 19px;
+  border: 1px solid rgba(185, 245, 107, 0.35);
+  border-radius: 999px;
+  background: rgba(185, 245, 107, 0.08);
+  color: #b9f56b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.trends-nav-button:hover {
+  background: #b9f56b;
+  color: #101010;
+  border-color: #b9f56b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(185, 245, 107, 0.15);
+}
+
+.trends-nav-button:active {
+  transform: translateY(0);
+}
