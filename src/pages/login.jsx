@@ -1,6 +1,7 @@
 
 import { useState } from 'react'
 import { supabase } from '../lib/supabase'
+import './Login.css'
 
 export default function Login() {
   const [isSignup, setIsSignup] = useState(false)
